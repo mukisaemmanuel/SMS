@@ -29,6 +29,7 @@ class FinancialReportCommand extends Command
         $endOfMonth = $now->copy()->endOfMonth();
 
         $transactions = Transaction::where('user_id', $userId)
+            ->with('category')
             ->whereBetween('date', [$startOfMonth, $endOfMonth])
             ->get();
 

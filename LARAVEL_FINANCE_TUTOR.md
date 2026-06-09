@@ -22,6 +22,7 @@ Migrations are in `database/migrations/`. Think of them as version control for y
 ### 3. Controllers & Routing (The Brains & Maps)
 - **Routes** (`routes/web.php`): Define the URLs of your application.
 - **Controllers** (`app/Http/Controllers/`): Contain the logic to handle requests and return responses (or views).
+- **Views** (`resources/views/`): Contain the HTML templates (Blade) that the user sees in the browser.
 
 ---
 
@@ -51,7 +52,27 @@ I have built the "best" foundation for a personal finance system for you. Here i
 
 ---
 
-## 📈 Part 3: Professional Financial Advice
+## 🌐 Part 3: The Web Interface (Dashboard)
+
+I have created a dashboard for you to visualize your data.
+
+1. **DashboardController (`app/Http/Controllers/DashboardController.php`)**:
+   - Fetches the user's accounts, transactions, and budgets.
+   - Calculates totals and percentages for the view.
+   - Passes data using the `compact()` function.
+
+2. **Blade Templates (`resources/views/dashboard.blade.php`)**:
+   - Uses **Tailwind CSS** for beautiful styling without writing custom CSS.
+   - Uses `@foreach` to loop through transactions and budgets.
+   - Uses `{{ }}` to display PHP variables safely.
+
+3. **Web Routes (`routes/web.php`)**:
+   - Maps the home page `/` to `DashboardController@index`.
+   - Includes a special route `/tutor-docs` to view this guide!
+
+---
+
+## 📈 Part 4: Professional Financial Advice
 
 As an engineer and your assistant, here is my advice for building and using this system:
 
@@ -69,5 +90,6 @@ As an engineer and your assistant, here is my advice for building and using this
 1.  **Read the Models:** Open `app/Models/` and look at the relationships.
 2.  **Check Migrations:** Look at `database/migrations/` to see how tables are structured.
 3.  **Run Seeds:** I will provide a seeder to fill your app with demo data so you can see it in action!
+4.  **Tinker:** Use `php artisan tinker` to play with the database from the command line.
 
 Keep coding, and stay financially smart! 🚀

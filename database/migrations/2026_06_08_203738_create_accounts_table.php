@@ -8,14 +8,14 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('accounts', function (Blueprint $user) {
-            $user->id();
-            $user->foreignId('user_id')->constrained()->onDelete('cascade');
-            $user->string('name');
-            $user->string('type'); // e.g., bank, cash, credit_card
-            $user->decimal('balance', 15, 2)->default(0.00);
-            $user->string('currency')->default('USD');
-            $user->timestamps();
+        Schema::create('accounts', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->string('name');
+            $table->string('type'); // e.g., bank, cash, credit_card
+            $table->decimal('balance', 15, 2)->default(0.00);
+            $table->string('currency')->default('USD');
+            $table->timestamps();
         });
     }
 
